@@ -1,0 +1,35 @@
+<!DOCTYPE html>
+<html lang="fr" data-theme="dark">
+  <head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Foune Diarra | Développeuse Web &amp; Mobile</title>
+    <meta name="description" content="Foune Diarra, développeuse Web &amp; Mobile à Abidjan. Applications web et mobiles modernes, fonctionnelles et adaptées aux besoins des utilisateurs.">
+    <meta name="author" content="Foune Diarra">
+    <meta name="theme-color" content="#0b0722">
+    <meta property="og:type" content="website">
+    <meta property="og:locale" content="fr_FR">
+    <meta property="og:title" content="Foune Diarra | Développeuse Web &amp; Mobile">
+    <meta property="og:description" content="Applications web et mobiles modernes, fonctionnelles et adaptées aux besoins des utilisateurs.">
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg">
+    <link rel="alternate icon" href="/favicon.ico">
+    <script>
+      // Applique le thème avant l'affichage pour éviter un flash de couleur.
+      ;(function () {
+        var theme = null
+        try {
+          theme = localStorage.getItem('theme')
+        } catch (e) {}
+        if (theme !== 'light' && theme !== 'dark') {
+          theme = window.matchMedia('(prefers-color-scheme: light)').matches ? 'light' : 'dark'
+        }
+        document.documentElement.dataset.theme = theme
+      })()
+    </script>
+  </head>
+  <body>
+    <div id="app"></div>
+    <noscript>Ce portfolio a besoin de JavaScript pour s'afficher.</noscript>
+    <script type="module" src="/src/main.js"></script>
+  </body>
+</html>

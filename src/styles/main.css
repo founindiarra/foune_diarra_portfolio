@@ -1,0 +1,170 @@
+@import '@fontsource-variable/figtree';
+@import '@fontsource-variable/caveat';
+@import 'tailwindcss';
+
+/* Permet d'écrire `light:` pour un style propre au thème clair. */
+@custom-variant light (&:where([data-theme='light'], [data-theme='light'] *));
+
+/* Version sombre : bleu nuit presque noir, violet vif, blanc */
+:root {
+  color-scheme: dark;
+  --page: #0b0722;
+  --surface: #150d38;
+  --line: #3b2a75;
+  --ink: #ffffff;
+  --muted: #cdc6ea;
+  --accent: #a865ff;
+  --danger: #ff9aa8;
+  --action: #7c2ff2;
+  --action-hover: #6a1fdc;
+  --glow: rgb(124 47 242 / 0.34);
+  --portrait-from: #2b1266;
+  --portrait-to: #7c2ff2;
+}
+
+/* Version claire : lavande, blanc, violet profond */
+[data-theme='light'] {
+  color-scheme: light;
+  --page: #fcfaff;
+  --surface: #ffffff;
+  --line: #d3c4f3;
+  --ink: #24104f;
+  --muted: #574a78;
+  --accent: #5b21a8;
+  --danger: #b3123a;
+  --action: #4c1a94;
+  --action-hover: #3a1175;
+  --glow: rgb(167 128 255 / 0.32);
+  --portrait-from: #e4d7ff;
+  --portrait-to: #b294f0;
+}
+
+/* `short:` : ordinateur dont l'écran est peu haut. On resserre pour qu'une section tienne à l'écran. */
+@custom-variant short (@media (min-width: 64rem) and (max-height: 53rem));
+
+/* `desktop:` : au moins 1280 px de large, avec une souris. `handheld:` : téléphones et tablettes, même en paysage. */
+@custom-variant desktop (@media (min-width: 80rem) and (hover: hover));
+@custom-variant handheld (@media not all and (min-width: 80rem) and (hover: hover));
+
+/* `tall:` : ordinateur avec assez de hauteur pour agrandir le contenu. */
+@custom-variant tall (@media (min-width: 64rem) and (min-height: 53.01rem));
+
+@theme inline {
+  --color-page: var(--page);
+  --color-surface: var(--surface);
+  --color-panel: #f1e8ff;
+  --color-line: var(--line);
+  --color-ink: var(--ink);
+  --color-muted: var(--muted);
+  --color-accent: var(--accent);
+  --color-danger: var(--danger);
+  --color-action: var(--action);
+  --color-action-hover: var(--action-hover);
+
+  --font-script: 'Caveat Variable', cursive;
+  --font-sans: 'Figtree Variable', system-ui, sans-serif;
+}
+
+@layer base {
+  /* Grands écrans : tout le site grandit avec l'écran, sans descendre sous la taille normale. */
+  @media (min-width: 64rem) {
+    html {
+      font-size: clamp(100%, min(1.04vw, 1.8svh), 150%);
+    }
+  }
+
+  body {
+    @apply bg-page font-sans text-ink antialiased;
+  }
+
+  h1,
+  h2 {
+    @apply font-extrabold tracking-tight text-balance;
+  }
+
+  :focus-visible {
+    outline: 2px solid var(--accent);
+    outline-offset: 3px;
+  }
+
+  /* Sections ciblées par la navigation : le focus sert aux lecteurs d'écran, sans contour. */
+  section[tabindex='-1']:focus {
+    outline: none;
+  }
+}
+
+@utility container-page {
+  width: 100%;
+  max-width: 84rem;
+  margin-inline: auto;
+  padding-inline: clamp(1.25rem, 5vw, 3rem);
+}
+
+/* Une section remplit au moins l'écran ; le menu fixe (4,5rem) est compté dans la marge du haut. */
+@utility section-screen {
+  --space: clamp(1.5rem, 6svh, 4rem);
+  min-height: 100svh;
+  padding-block: calc(4.5rem + var(--space)) var(--space);
+
+  @variant short {
+    --space: 1.25rem;
+  }
+}
+
+/* Entrée en scène : régler le décalage avec la variable --delay. */
+@utility animate-rise {
+  animation: rise 0.7s cubic-bezier(0.2, 0.7, 0.2, 1) var(--delay, 0s) both;
+}
+
+@keyframes rise {
+  from {
+    opacity: 0;
+    transform: translateY(1.5rem);
+  }
+}
+
+/* Apparition au défilement, pilotée par la directive v-reveal (décalage : --delay). */
+.reveal {
+  opacity: 0;
+  transform: translateY(1.5rem);
+  transition:
+    opacity 0.7s ease-out var(--delay, 0s),
+    transform 0.7s ease-out var(--delay, 0s);
+}
+
+.reveal.is-revealed {
+  opacity: 1;
+  transform: none;
+}
+
+/* Dans un bloc qui apparaît : `pop` agrandit un petit élément, `draw-line` trace un trait vers le bas. */
+.is-revealed .pop {
+  animation: pop 0.6s cubic-bezier(0.3, 1.5, 0.5, 1) calc(var(--delay, 0s) + 0.15s) backwards;
+}
+
+.is-revealed .draw-line {
+  transform-origin: top;
+  animation: draw-line 1.1s ease-in-out calc(var(--delay, 0s) + 0.3s) backwards;
+}
+
+@keyframes pop {
+  from {
+    opacity: 0;
+    scale: 0.3;
+  }
+}
+
+@keyframes draw-line {
+  from {
+    transform: scaleY(0);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation: none !important;
+    transition: none !important;
+  }
+}
